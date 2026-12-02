@@ -226,10 +226,15 @@ end, { silent = true })
 
 -- Completion
 require('blink.cmp').setup {
-  keymap = { preset = 'default' },
+  keymap = {
+    preset = 'default',
+    ['<C-s>'] = { 'show_signature', 'hide_signature', 'fallback' }, -- standard nvim signature key
+    ['<C-k>'] = {}, -- leave <C-k> to LuaSnip expand
+  },
   appearance = { nerd_font_variant = 'mono' },
   completion = {
-    documentation = { auto_show = true, auto_show_delay_ms = 100 },
+    menu = { auto_show = false }, -- open manually with <C-space>
+    documentation = { auto_show = false }, -- <C-space> again toggles docs
     ghost_text = { enabled = false },
     trigger = { prefetch_on_insert = false },
   },
@@ -241,7 +246,7 @@ require('blink.cmp').setup {
   },
   snippets = { preset = 'luasnip' },
   fuzzy = { implementation = 'prefer_rust' },
-  signature = { enabled = true },
+  signature = { enabled = true, trigger = { enabled = false } }, -- show manually with <C-s>
 }
 
 -- Mason + LSP
